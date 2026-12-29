@@ -1,0 +1,40 @@
+#include <winver.h>
+#include "resources.h"
+#pragma code_page(65001)
+
+IDI_APP ICON "apart.ico"
+1 24 "app.manifest"
+
+#ifndef NO_SIGNED
+RES_MENU_DLL    10 "signed\\APartMenu.dll"
+RES_MENU_MSIX   10 "signed\\APartMenu.msix"
+RES_CERT        10 "signed\\APart.cer"
+RES_DISPLAY_INF 10 "signed\\APartDisplay.inf"
+RES_DISPLAY_CAT 10 "signed\\APartDisplay.cat"
+RES_DISPLAY_DLL 10 "signed\\APartDisplay.dll"
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "A/Part"
+            VALUE "FileDescription", "A/Part"
+            VALUE "FileVersion", "rev.1"
+            VALUE "InternalName", "APart"
+            VALUE "OriginalFilename", "APart.exe"
+            VALUE "ProductName", "A/Part"
+            VALUE "ProductVersion", "rev.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

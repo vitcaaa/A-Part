@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="36" viewBox="0 0 118 36" role="img" aria-label="iOS .ipa">
+<clipPath id="r"><rect width="118" height="36" rx="10"/></clipPath>
+<g clip-path="url(#r)"><rect width="118" height="36" fill="#14162b"/><rect x="62" width="56" height="36" fill="#17a9cf"/></g>
+<g fill="#fff" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle"><text x="31" y="23">iOS</text><text x="90" y="23">.ipa</text></g>
+</svg>

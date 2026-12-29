@@ -1,0 +1,8 @@
+*.ipa
+
+screenshots/
+APart/ThirdParty/
+APart/APart.xcodeproj/
+APart/build/
+.DS_Store
+Thumbs.db

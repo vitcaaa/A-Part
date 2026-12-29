@@ -1,0 +1,75 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    timeout-minutes: 40
+
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v6
+
+      - name: Select Xcode 26 (Liquid Glass / iOS 26 SDK)
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -n 1 || true)"
+          if [ -z "$XCODE_APP" ]; then
+            XCODE_APP="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          fi
+          if [ -z "$XCODE_APP" ]; then
+            echo "::error::Xcode 26 was not found. Installed versions:"
+            ls -d /Applications/Xcode*.app || true
+            exit 1
+          fi
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version
+
+      - name: Cache dav1d
+        uses: actions/cache@v4
+        with:
+          path: ThirdParty/dav1d/iphoneos
+          key: dav1d-1.5.5-iphoneos-${{ hashFiles('scripts/build_dav1d.sh') }}
+
+      - name: Build dav1d (software AV1 for older iPhones)
+        run: bash scripts/build_dav1d.sh iphoneos
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate the Xcode project
+        run: xcodegen generate
+
+      - name: Build an unsigned arm64 .app
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project APart.xcodeproj \
+            -scheme APart \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+          APP="build/DerivedData/Build/Products/Release-iphoneos/APart.app"
+          test -d "$APP"
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/APart.app
+          ditto -c -k --sequesterRsrc --keepParent build/Payload build/APart-unsigned.ipa
+
+      - name: Publish the unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: APart-iOS-IPA
+          path: build/APart-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 1

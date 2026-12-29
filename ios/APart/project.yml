@@ -1,0 +1,86 @@
+name: APart
+options:
+  bundleIdPrefix: com.apart
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "6"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    HEADER_SEARCH_PATHS: $(SRCROOT)/ThirdParty/dav1d/$(PLATFORM_NAME)/include
+    LIBRARY_SEARCH_PATHS: $(SRCROOT)/ThirdParty/dav1d/$(PLATFORM_NAME)/lib
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+
+targets:
+  APart:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Resources
+    dependencies:
+      - sdk: Network.framework
+      - sdk: CryptoKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.apart.remote
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/APart-Bridging-Header.h
+        OTHER_LDFLAGS: -ldav1d
+    scheme:
+      testTargets:
+        - APartTests
+        - APartUITests
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: A/Part
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "6"
+        CFBundleLocalizations: [en, es, pt, ru]
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocalNetworkUsageDescription: "A/Part connects to your computer when both devices are on the same network."
+
+  APartTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: APart
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.apart.remote.tests
+
+  APartUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: APart
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.apart.remote.uitests
+        TEST_TARGET_NAME: APart

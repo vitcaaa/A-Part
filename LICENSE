@@ -1,0 +1,210 @@
+ASA License (Aerosol Source-Available License), version 1.0
+
+Copyright (c) 2026 vitcaaa <vitcaaathirdtacc@gmail.com>
+
+In short (this paragraph is a summary, the numbered sections are the license):
+use A∕Part for free anywhere, including at work and in companies; change it and
+share it; publish the source code of your fork under this same license; give
+your fork its own name; ask vitcaaa before charging anyone for A∕Part, for a
+fork or for a program that has either of them built in, before showing
+advertising in them and before publishing them in the App Store or Google Play.
+
+1. Definitions
+
+"Author" is vitcaaa, reachable at vitcaaathirdtacc@gmail.com.
+
+"Software" is A∕Part: its source code, builds, texts, images and documentation.
+
+"Fork" is any modified version of the Software and any other work that
+contains a part of the Software or is derived from it, including forks of
+forks. For a Larger Program, see below.
+
+"Larger Program" is a program that has the Software or a Fork built in next to
+independent parts: parts that are not derived from the Software and do
+something unrelated to it. The independent parts are not a Fork. Everything
+else in a Larger Program that comes from the Software or works as a part of it
+is a Fork.
+
+"Distribute" is to give or make available to anyone else in any form,
+including source code, builds, app stores and access over a network.
+
+"Paid Use" is charging, in any form, for the use of the Software or a Fork
+itself, or earning from advertising shown in it. In particular, it is:
+  a) selling the Software or a Fork, or charging for a download, a
+     subscription, access, features or updates;
+  b) building the Software or a Fork into a Larger Program so that people have
+     to pay to get or use the part with the Software or the Fork;
+  c) charging for a service that consists of providing the Software or a Fork
+     for use;
+  d) showing advertising in the Software, in a Fork or in the part of a Larger
+     Program with the Software or a Fork.
+
+The following is not Paid Use and needs no permission:
+  a) using the Software or a Fork as a tool in paid work or in the operations
+     of any company or organization, for example connecting from home to an
+     office computer and doing paid orders on it;
+  b) charging for the independent parts of a Larger Program or showing
+     advertising in them, if the part with the Software or the Fork can be
+     obtained and used without paying and without advertising;
+  c) voluntary donations, if nothing is given or unlocked in exchange for
+     them.
+
+2. What is allowed
+
+As long as you follow this license, the Author grants you a free, worldwide,
+non-exclusive permission to use, copy, study, modify and Distribute the
+Software and Forks for any purpose, including commercial ones. Paid Use
+and publishing in the App Store or Google Play require a separate permission,
+see sections 5 to 7.
+
+3. Conditions for copies and Forks
+
+If you Distribute a copy of the Software or a Fork, you must:
+  a) include this license in full and keep the copyright notice above and the
+     credits to the authors of changes, if there are any;
+  b) keep the notices of third-party components;
+  c) not add conditions or technical measures that take away the rights given
+     by this license.
+
+If you Distribute a Fork, you must also:
+  d) license the whole Fork under this same license;
+  e) publish the complete source code of the Fork, including everything
+     needed to build it, free of charge and available to everyone, and keep it
+     matching the versions you Distribute;
+  f) state clearly that it is a modified version of A∕Part made by someone
+     else, and link to the original project if it is publicly available.
+
+If you Distribute a Larger Program, these conditions apply to the Fork inside
+it, and you must state clearly that the program contains A∕Part or a Fork of
+it. The independent parts may have any license and may be closed source.
+
+Changes that you make for yourself and do not Distribute do not have to be
+published. An organization that uses its own changes only internally does not
+have to publish them either.
+
+4. Name
+
+A Fork or a Larger Program that you Distribute must have its own name. It must
+not be called just "A∕Part", "A/Part", "APart", "A-Part", "A Part" or any other
+spelling of this name, regardless of letter case, spaces, punctuation,
+similar-looking characters or alphabet.
+
+The name of a Fork may contain "A∕Part" together with an addition that sets it
+apart, for example "A∕Part by kakoytochel". Words that only describe a version
+or a platform, such as "A∕Part 2", "A∕Part Pro" or "A∕Part for Windows", are
+not enough. The name and description must not suggest that the Fork is
+official or approved by the Author.
+
+This applies to every name that people see: the name of the program, its
+windows, files offered for download, repository, website and store page. The
+following may keep the original name:
+  a) unmodified copies of the Software;
+  b) a copy of the repository made only to propose changes to the original
+     project, with no builds offered from it;
+  c) identifiers inside the code that users do not normally see, and truthful
+     mentions of the original project.
+
+The icon does not have to be changed.
+
+If you change the Software only for yourself or only for use inside your
+organization and do not Distribute it, you do not have to rename it. Still,
+the Author asks you, companies included, to give it a name of its own by the
+same rules. This is a request, not a condition of this license, but please
+do <3
+
+5. Paid Use
+
+Paid Use of the Software or any Fork requires the prior permission of the
+Author.
+
+6. App Store and Google Play
+
+Publishing the Software, a Fork or a Larger Program in Apple's App Store or in
+Google Play requires the prior permission of the Author, even if it is free
+and has no advertising. This permission is separate from the permission for
+Paid Use: neither of them includes the other.
+
+Publishing in other stores and catalogues, on websites and in repositories
+does not require this permission.
+
+7. Permissions
+
+Permissions are requested and given in writing by email:
+vitcaaathirdtacc@gmail.com. No reply means no permission.
+
+Only the Author can give them. The authors of Forks cannot give them, neither
+for the Software nor for their Forks.
+
+A permission applies only to the person or organization, the product, the
+stores and the terms named in it and cannot be passed on to others. All other
+sections of this license remain in force, including the published source code
+and the name of the Fork.
+
+Whoever has received a permission must add a separate paragraph after a blank
+line at the very end of their copy of this license. If there are several
+permissions, each one has its own paragraph. For Paid Use:
+
+    Paid use of <what> by <who> is permitted by vitcaaa on <date>.
+
+For the App Store and Google Play, naming only the permitted stores:
+
+    Publishing <what> in <App Store, Google Play> by <who> is permitted by vitcaaa on <date>.
+
+These paragraphs are the only changes to the text of this license that are
+allowed. They have no effect without a permission actually given by the Author
+and do not permit anything to anyone not named in them.
+
+8. Rights to changes
+
+You keep the copyright to your own changes. By Distributing a Fork or
+proposing changes to the original project, you grant the Author a perpetual,
+irrevocable, worldwide, free, non-exclusive right to do anything with those
+changes without asking you again and without paying you, including:
+  a) taking them from the Fork and including them in the original A∕Part and
+     in other programs of the Author;
+  b) using, modifying and Distributing them, also for a fee, with advertising,
+     and in the App Store, Google Play and any other store;
+  c) licensing them to others under any terms and giving the permissions
+     described in sections 5 to 7 for them.
+
+When the Author includes your changes in the original A∕Part, the Author
+credits you in its license file, by the name or nickname you used to publish
+them. If a credit is missing by mistake, the Author adds it at your request;
+the right granted above remains in force.
+
+You confirm that you have the right to grant this. The changes of other people
+in your Fork remain subject to the same grant from them.
+
+Sections 3 to 7 limit others, not the Author. All rights to the Software that
+are not expressly granted by this license remain with the Author.
+
+9. Third-party components
+
+Components made by others and listed in the THIRD_PARTY_NOTICES files are
+covered by their own licenses, not by this one.
+
+10. Violations
+
+If you violate this license, your rights under it end automatically and
+immediately. Only the Author can restore them, in writing. Those who received
+the Software or a Fork from you keep their rights as long as they follow this
+license.
+
+11. New versions of the license
+
+The Author may release later versions of the Software under other terms. This
+does not change the terms for the versions already released under this
+license.
+
+12. No warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THE AUTHOR IS NOT
+LIABLE FOR ANY CLAIM, DAMAGES, DATA LOSS OR OTHER LIABILITY ARISING FROM THE
+SOFTWARE OR ITS USE.
+
+13. Language
+
+The English text of this license is the binding one. Translations are provided
+for convenience.

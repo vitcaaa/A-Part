@@ -1,0 +1,115 @@
+name: UI screenshots (simulator)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: macos-15
+    timeout-minutes: 40
+
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v6
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -n 1 || true)"
+          if [ -z "$XCODE_APP" ]; then
+            XCODE_APP="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+          fi
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Cache dav1d
+        uses: actions/cache@v4
+        with:
+          path: ThirdParty/dav1d/iphonesimulator
+          key: dav1d-1.5.5-iphonesimulator-${{ hashFiles('scripts/build_dav1d.sh') }}
+
+      - name: Build dav1d for the simulator
+        run: bash scripts/build_dav1d.sh iphonesimulator
+
+      - name: Generate the Xcode project
+        run: brew install xcodegen && xcodegen generate
+
+      - name: Run tests (AV1 decoder, transfer cards)
+        id: tests
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          SIM="$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          d = json.load(sys.stdin)["devices"]
+          rt = sorted((k for k in d if "iOS" in k), key=lambda k: [int(x) for x in re.findall(r"\d+", k)])[-1]
+          print(next(x["udid"] for x in d[rt] if x["name"].startswith("iPhone")))')"
+          echo "simulator: $SIM"
+          xcodebuild test -project APart.xcodeproj -scheme APart -destination "id=$SIM" \
+            -derivedDataPath build/DDT CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "Test Case|error:|\*\* TEST" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" test.log || { grep -E "error|failed|XCTAssert" test.log | head -40; exit 1; }
+
+      - name: Build for the simulator
+        run: |
+          set -euo pipefail
+          xcodebuild -project APart.xcodeproj -scheme APart -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO build | tail -n 5
+
+      - name: Take screenshots
+        run: |
+          set -euo pipefail
+          APP="build/DD/Build/Products/Debug-iphonesimulator/APart.app"
+          mkdir -p shots
+          xcrun simctl list devices available -j > devices.json
+          python3 - <<'PY' > picked.txt
+          import json, re
+          data = json.load(open("devices.json"))["devices"]
+          rt = sorted((k for k in data if "iOS" in k), key=lambda k: [int(x) for x in re.findall(r"\d+", k)])[-1]
+          phones = [d for d in data[rt] if d["name"].startswith("iPhone")]
+          def score(n):
+              if "SE" in n or "mini" in n or n.endswith("e"): return 0
+              if "Pro Max" in n or "Plus" in n or "Air" in n: return 2
+              return 1
+          phones.sort(key=lambda d: score(d["name"]))
+          for d in [phones[0], phones[-1]]:
+              print(d["udid"], d["name"])
+          PY
+          cat picked.txt
+          while read -r UDID NAME; do
+            SAFE="$(echo "$NAME" | tr ' ()' '___')"
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl ui "$UDID" appearance dark || true
+            xcrun simctl install "$UDID" "$APP"
+            if [ -z "${SECOND:-}" ]; then
+              SECOND=1
+              SHOTS="es:language es:home es:settings es:settingsAV1 es:help es:wake es:timeout es:transfer es:outdated en:home en:settings pt:home pt:settings"
+            else
+              SHOTS="ru:language ru:home ru:settings ru:settingsAV1 ru:help ru:timeout ru:transfer ru:outdatedSettings"
+            fi
+            for SHOT in $SHOTS; do
+              LANG_CODE="${SHOT%%:*}"; MODE="${SHOT#*:}"
+              xcrun simctl launch --terminate-running-process "$UDID" com.apart.remote -uiDemoMode "$MODE" -uiLanguage "$LANG_CODE"
+              sleep 5
+              xcrun simctl io "$UDID" screenshot "shots/${SAFE}-${LANG_CODE}-${MODE}.png"
+            done
+            [ -f shots/homescreen.png ] || { xcrun simctl terminate "$UDID" com.apart.remote || true; sleep 3; xcrun simctl io "$UDID" screenshot shots/homescreen.png; }
+            xcrun simctl shutdown "$UDID" || true
+          done < picked.txt
+          ls -la shots
+
+      - name: Publish the screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: APart-screenshots
+          path: shots
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Fail if tests failed
+        if: steps.tests.outcome == 'failure'
+        run: exit 1

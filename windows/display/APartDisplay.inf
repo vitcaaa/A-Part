@@ -1,0 +1,60 @@
+[Version]
+Signature   = "$Windows NT$"
+Class       = Display
+ClassGuid   = {4D36E968-E325-11CE-BFC1-08002BE10318}
+ClassVer    = 2.0
+Provider    = %Vendor%
+CatalogFile = APartDisplay.cat
+DriverVer   = __VERSION__
+PnpLockdown = 1
+
+[Manufacturer]
+%Vendor% = Models, NTamd64.10.0...17134
+
+[Models.NTamd64.10.0...17134]
+%Device% = Install, APartDisplay
+
+[SourceDisksNames]
+1 = %Disk%
+
+[SourceDisksFiles]
+APartDisplay.dll = 1
+
+[DestinationDirs]
+DriverFiles = 13
+
+[DriverFiles]
+APartDisplay.dll
+
+[Install.NT]
+Include   = WUDFRD.inf
+Needs     = WUDFRD.NT
+CopyFiles = DriverFiles
+
+[Install.NT.HW]
+Include = WUDFRD.inf
+Needs   = WUDFRD.NT.HW
+AddReg  = Hardware
+
+[Hardware]
+HKR,, "UpperFilters", 0x00010000, "IndirectKmd"
+HKR, "WUDF", "DeviceGroupId", 0x00000000, "APartDisplayGroup"
+
+[Install.NT.Services]
+Include = WUDFRD.inf
+Needs   = WUDFRD.NT.Services
+
+[Install.NT.Wdf]
+UmdfService = APartDisplay, Umdf
+UmdfServiceOrder = APartDisplay
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+
+[Umdf]
+UmdfLibraryVersion = 2.21.0
+ServiceBinary = %13%\APartDisplay.dll
+UmdfExtensions = IddCx0102
+
+[Strings]
+Vendor    = "A/Part"
+Device    = "A/Part Display"
+Disk      = "A/Part Display"

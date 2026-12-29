@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="36" viewBox="0 0 146 36" role="img" aria-label="Android .apk">
+<clipPath id="r"><rect width="146" height="36" rx="10"/></clipPath>
+<g clip-path="url(#r)"><rect width="146" height="36" fill="#14162b"/><rect x="90" width="56" height="36" fill="#2f97e4"/></g>
+<g fill="#fff" font-family="-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle"><text x="45" y="23">Android</text><text x="118" y="23">.apk</text></g>
+</svg>
